@@ -955,6 +955,7 @@ if(sessionStorage.getItem('wf_auth')==='123'){document.getElementById('pw-gate')
   <button onclick="showModule(0)">📦 来料收货</button>
   <button onclick="showModule(1)">📄 升版SOP</button>
   <button onclick="showModule(2)">🦺 EHS Safety</button>
+  <button onclick="showModule(3)">🖥️ SAP及其他操作</button>
 </nav>
 
 <main>
@@ -1108,6 +1109,16 @@ if(sessionStorage.getItem('wf_auth')==='123'){document.getElementById('pw-gate')
       <div class="kz-card-tags">
         <span class="kz-tag">EHS团队</span><span class="kz-tag">各部门</span>
         <span class="kz-tag">合规</span><span class="kz-tag">记录存档</span>
+      </div>
+    </div>
+    <div class="kz-card" onclick="showModule(3)">
+      <span class="kz-card-icon">🖥️</span>
+      <div class="kz-card-n">MODULE 04</div>
+      <div class="kz-card-t">SAP系统及其他操作</div>
+      <div class="kz-card-p">SAP 常用事务码与日常其他操作说明</div>
+      <div class="kz-card-tags">
+        <span class="kz-tag">SAP</span><span class="kz-tag">T-CODE</span>
+        <span class="kz-tag">其他操作</span>
       </div>
     </div>
 
@@ -1613,7 +1624,7 @@ if(sessionStorage.getItem('wf_auth')==='123'){document.getElementById('pw-gate')
             <td style="padding:10px 14px;color:#333;">Re-test Date或minimum shelf life或use by，都没有就按1年减1天</td>
           </tr>
           <tr style="background:#eaf4ff;border-bottom:1px solid #bde0ff;">
-            <td style="padding:10px 14px;font-weight:700;color:#0a3a8a;">外包材（除纸浆泡沫/玻璃瓶/顶托/底托/DG包材）</td>
+            <td style="padding:10px 14px;font-weight:700;color:#0a3a8a;">外包材（除纸浆泡沫/玻璃瓶/密封垫片/DG包材）</td>
             <td style="padding:10px 14px;color:#333;">到货日期</td>
             <td style="padding:10px 14px;color:#333;font-family:monospace;">YYYY.MM.DD</td>
             <td style="padding:10px 14px;color:#333;">到货日期</td>
@@ -1627,7 +1638,7 @@ if(sessionStorage.getItem('wf_auth')==='123'){document.getElementById('pw-gate')
             <td style="padding:10px 14px;color:#333;">1年减1天</td>
           </tr>
           <tr style="background:#eaf4ff;border-bottom:1px solid #bde0ff;">
-            <td style="padding:10px 14px;font-weight:700;color:#0a3a8a;">纸浆泡沫</td>
+            <td style="padding:10px 14px;font-weight:700;color:#0a3a8a;">纸浆泡沫（pulp form）</td>
             <td style="padding:10px 14px;color:#333;">生产日期</td>
             <td style="padding:10px 14px;color:#333;font-family:monospace;">YYYY.MM.DD</td>
             <td style="padding:10px 14px;color:#333;">COA</td>
@@ -1641,7 +1652,7 @@ if(sessionStorage.getItem('wf_auth')==='123'){document.getElementById('pw-gate')
             <td style="padding:10px 14px;color:#333;">先按COA效期算，没有效期按10年减1天</td>
           </tr>
           <tr style="background:#eaf4ff;border-bottom:1px solid #bde0ff;">
-            <td style="padding:10px 14px;font-weight:700;color:#0a3a8a;">顶托/底托</td>
+            <td style="padding:10px 14px;font-weight:700;color:#0a3a8a;">密封垫片</td>
             <td style="padding:10px 14px;color:#333;">生产日期</td>
             <td style="padding:10px 14px;color:#333;font-family:monospace;">YYYY.MM.DD</td>
             <td style="padding:10px 14px;color:#333;">COA</td>
@@ -1653,6 +1664,9 @@ if(sessionStorage.getItem('wf_auth')==='123'){document.getElementById('pw-gate')
             <td style="padding:10px 14px;color:#333;font-family:monospace;">YYYY.MM.DD</td>
             <td style="padding:10px 14px;color:#333;">COA</td>
             <td style="padding:10px 14px;color:#333;">先按COA效期算，没有效期按1年减1天</td>
+          </tr>
+          <tr style="background:#dceeff;border-top:2px solid #1565c0;">
+            <td colspan="5" style="padding:10px 14px;color:#0a3a8a;font-weight:700;">💡 对于 Solvent 的包材和原料，若无 COA 或 COA 上没有生产日期、有效期、供应商批号等信息，则仓库 SAP 收货时生产日期按收货日期填写</td>
           </tr>
         </tbody>
       </table>
@@ -1906,6 +1920,54 @@ if(sessionStorage.getItem('wf_auth')==='123'){document.getElementById('pw-gate')
 </div>
 
 
+
+<!-- ===== MODULE 3: SAP系统及其他操作 ===== -->
+<div id="page-3" class="module-page">
+  <button class="back-btn" onclick="showHome()">← 返回总览</button>
+  <div class="module-header mh-3">
+    <div class="micon">🖥️</div>
+    <div>
+      <h2>SAP系统及其他操作</h2>
+      <p>SAP 常用事务码 · 日常其他操作说明</p>
+    </div>
+  </div>
+
+  <div class="info-card" style="margin-bottom:16px;">
+    <h4>🗂️ SAP基础信息维护</h4>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:280px;max-width:680px;background:#eaf4ff;border:1px solid #bde0ff;border-radius:4px;padding:14px;">
+        <div style="font-size:20px;font-weight:700;color:#0a3a8a;margin-bottom:10px;">库位维护申请</div>
+        <a href="https://apps.powerapps.com/play/e/default-db76fb59-a377-4120-bc54-59dead7d39c9/a/430c0e1a-80c1-411c-a59f-a26edb24ad26?tenantId=db76fb59-a377-4120-bc54-59dead7d39c9&amp;sourcetime=1772093809010&amp;source=portal" target="_blank">
+          <img src="sap-imgs/kuwei-apply.webp" loading="lazy" decoding="async" alt="库位维护申请" style="width:100%;border:1px solid #bde0ff;border-radius:4px;display:block;">
+        </a>
+        <a href="https://apps.powerapps.com/play/e/default-db76fb59-a377-4120-bc54-59dead7d39c9/a/430c0e1a-80c1-411c-a59f-a26edb24ad26?tenantId=db76fb59-a377-4120-bc54-59dead7d39c9&amp;sourcetime=1772093809010&amp;source=portal" target="_blank" style="display:inline-block;margin-top:12px;background:#1565c0;color:#fff;text-decoration:none;padding:10px 20px;font-size:18px;font-weight:700;border-radius:4px;">🔗 打开库位维护申请</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card" style="margin-bottom:16px;">
+    <h4>🖥️ SAP 常用事务码</h4>
+    <table style="width:100%;border-collapse:collapse;font-size:18px;margin-top:8px;">
+      <thead><tr style="background:#1565c0;color:#fff;">
+        <th style="padding:8px 12px;text-align:left;width:18%;">T-CODE</th>
+        <th style="padding:8px 12px;text-align:left;width:32%;">用途</th>
+        <th style="padding:8px 12px;text-align:left;">备注</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:#eaf4ff;border-bottom:1px solid #bde0ff;"><td style="padding:8px 12px;font-weight:700;color:#0a3a8a;">MIGO</td><td style="padding:8px 12px;">货物收货过账</td><td style="padding:8px 12px;color:#555;">Goods Receipt → Purchase Order</td></tr>
+        <tr style="background:#fff;border-bottom:1px solid #bde0ff;"><td style="padding:8px 12px;font-weight:700;color:#0a3a8a;">VL31N</td><td style="padding:8px 12px;">创建内向交货（Inbound Delivery）</td><td style="padding:8px 12px;color:#555;">843 开头运费 PO 先做此步，再做 MIGO</td></tr>
+        <tr style="background:#eaf4ff;"><td style="padding:8px 12px;font-weight:700;color:#0a3a8a;">ME23N</td><td style="padding:8px 12px;">查看采购订单</td><td style="padding:8px 12px;color:#555;">查 LA 是否开放、核对数量与单位</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-card">
+    <h4>📝 其他操作</h4>
+    <ul>
+      <li>待补充</li>
+    </ul>
+  </div>
+</div>
 
 </main>
 
@@ -2626,7 +2688,7 @@ function copyVPath(){
     { k:['标签','签字','标签系统','标签签字'],
       a:'标签签字系统用于打印和签字确认收货标签。<br>在「来料收货」模块中点击「打开标签签字系统」按钮 🏷️' },
     { k:['模块','有什么','内容','手册'],
-      a:'<b>本手册包含 3 个模块：</b><br>📦 <b>来料收货</b> — 各产线原辅料、包材到货验收全流程<br>📄 <b>升版 SOP</b> — 文件变更申请、审批、培训、旧版回收<br>🦺 <b>EHS Safety</b> — 安全知识竞赛策划、推动、统计与奖励<br><br>点击顶部导航栏切换模块 👆' },
+      a:'<b>本手册包含 4 个模块：</b><br>📦 <b>来料收货</b> — 各产线原辅料、包材到货验收全流程<br>📄 <b>升版 SOP</b> — 文件变更申请、审批、培训、旧版回收<br>🦺 <b>EHS Safety</b> — 安全知识竞赛策划、推动、统计与奖励<br>🖥️ <b>SAP系统及其他操作</b> — SAP 常用事务码与其他操作<br><br>点击顶部导航栏切换模块 👆' },
     { k:['你好','hello','hi','嗨','在吗'],
       a:'你好！👋 我是手册助手 Steve！<br>有任何关于来料收货、SOP升版或 EHS 安全的问题都可以问我。<br>也可以点击下方快捷问题按钮 😊' },
   ];
